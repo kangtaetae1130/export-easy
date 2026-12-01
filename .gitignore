@@ -1,0 +1,24 @@
+# Environment Variables (보안 인증키 및 민감 정보 보호)
+.env
+.env.local
+.env.*.local
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Database & Logs
+data/users.json
+*.log
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini

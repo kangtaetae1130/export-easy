@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPORT EASY 서비스 시스템 아키텍처</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; }
+  </style>
+</head>
+<body class="p-6 md:p-10 flex items-center justify-center min-h-screen bg-slate-100">
+
+  <!-- Main Architecture Container -->
+  <div class="w-full max-w-6xl bg-white rounded-3xl shadow-xl border border-slate-200/80 p-8 md:p-10">
+    
+    <!-- Header Title -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-200 mb-2">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Full-Stack System Architecture</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">EXPORT EASY 서비스 시스템 아키텍처</h1>
+      <p class="text-sm font-medium text-slate-500 mt-1">프론트엔드 · 백엔드 API · AI 수출닥터 엔진 · 데이터베이스 통합 구성도</p>
+    </div>
+
+    <!-- 4 Columns Grid -->
+    <div class="relative grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5 mb-6">
+      
+      <!-- 01. 프론트엔드 (Frontend) -->
+      <div class="bg-blue-50/40 border border-blue-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm relative">
+        <div>
+          <!-- Header Pill -->
+          <div class="bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-full text-center shadow-sm mb-4">
+            01. 프론트엔드 (Frontend)
+          </div>
+
+          <!-- Cards -->
+          <div class="space-y-3">
+            <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">소상공인 셀러</div>
+                  <div class="text-[10px] text-slate-500">초보 수출기업 · 모바일/웹 반응형</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-desktop"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">웹 대시보드 UI</div>
+                  <div class="text-[10px] text-slate-500">HTML5 · Tailwind CSS · Pretendard</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-toolbox"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">수출 실무 툴킷 UI</div>
+                  <div class="text-[10px] text-slate-500">계산기 · 상업송장 · 커뮤니티 · 체크리스트</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. 백엔드 (Backend) -->
+      <div class="bg-emerald-50/40 border border-emerald-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm relative">
+        <div>
+          <!-- Header Pill -->
+          <div class="bg-emerald-600 text-white text-xs font-bold py-1.5 px-3 rounded-full text-center shadow-sm mb-4">
+            02. 백엔드 (Backend)
+          </div>
+
+          <!-- Cards -->
+          <div class="space-y-3">
+            <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">API 게이트웨이 · 라우터</div>
+                  <div class="text-[10px] text-slate-500">Python HTTP Server · FastAPI /docs</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">공공데이터 & 무역 연산 서버</div>
+                  <div class="text-[10px] text-slate-500">KOTRA 프록시 · 소액면세 · 부피무게</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">보안 및 세션 관리자</div>
+                  <div class="text-[10px] text-slate-500">.env 키 격리 · CORS 헤더 · 캐시 제어</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03. AI 수출닥터 엔진 -->
+      <div class="bg-purple-50/40 border border-purple-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm relative">
+        <div>
+          <!-- Header Pill -->
+          <div class="bg-purple-600 text-white text-xs font-bold py-1.5 px-3 rounded-full text-center shadow-sm mb-4">
+            03. AI 수출닥터 엔진
+          </div>
+
+          <!-- Cards -->
+          <div class="space-y-3">
+            <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">무역 도메인 컨텍스트 빌더</div>
+                  <div class="text-[10px] text-slate-500">수출 규정 지식 · 소액면세 · FTA 영세율</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">LLM 추론 게이트웨이</div>
+                  <div class="text-[10px] text-slate-500">Google Gemini API 1.5 · 파이프라인</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">실무 솔루션 생성기</div>
+                  <div class="text-[10px] text-slate-500">MoCRA · CPNP · 유니패스 맞춤 가이드</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04. 데이터베이스 (DB & Data) -->
+      <div class="bg-slate-100/60 border border-slate-300 rounded-2xl p-4 flex flex-col justify-between shadow-sm relative">
+        <div>
+          <!-- Header Pill -->
+          <div class="bg-slate-800 text-white text-xs font-bold py-1.5 px-3 rounded-full text-center shadow-sm mb-4">
+            04. 데이터베이스 (DB & Data)
+          </div>
+
+          <!-- Cards -->
+          <div class="space-y-3">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">관계형 클라우드 DB</div>
+                  <div class="text-[10px] text-slate-500">Supabase PostgreSQL · 게시글/체크리스트</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">공공데이터 OpenAPI</div>
+                  <div class="text-[10px] text-slate-500">data.go.kr · KOTRA 규격인증 DB</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">상담 로그 & 비상 캐시</div>
+                  <div class="text-[10px] text-slate-500">ai_consult_logs · 비상 Fallback 데이터</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Direct CRUD Sync Line (Bottom connector) -->
+    <div class="hidden md:flex items-center justify-center space-x-3 mb-5 py-2 px-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium">
+      <i class="fa-solid fa-arrows-turn-to-dots text-emerald-600"></i>
+      <span>데이터 CRUD · 프론트엔드 ↔ Supabase 실시간 양방향 데이터 동기화</span>
+    </div>
+
+    <!-- Security & Infra Bar (Footer) -->
+    <div class="bg-slate-100 rounded-2xl py-3 px-4 border border-slate-200 flex flex-wrap items-center justify-around gap-2 text-[11px] font-semibold text-slate-600 text-center">
+      <div class="flex items-center space-x-1.5">
+        <i class="fa-solid fa-lock text-slate-500"></i>
+        <span>HTTPS / TLS 전송 암호화</span>
+      </div>
+      <span class="text-slate-300 hidden sm:inline">|</span>
+      <div class="flex items-center space-x-1.5">
+        <i class="fa-solid fa-key text-amber-500"></i>
+        <span>.env API 인증키 완벽 격리</span>
+      </div>
+      <span class="text-slate-300 hidden sm:inline">|</span>
+      <div class="flex items-center space-x-1.5">
+        <i class="fa-solid fa-shield-cat text-emerald-500"></i>
+        <span>PostgreSQL RLS 보안 정책</span>
+      </div>
+      <span class="text-slate-300 hidden sm:inline">|</span>
+      <div class="flex items-center space-x-1.5">
+        <i class="fa-solid fa-mobile-screen-button text-blue-500"></i>
+        <span>모바일 / PC 크로스 브라우징</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

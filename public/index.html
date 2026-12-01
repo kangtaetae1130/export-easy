@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPORT EASY - 소상공인의 AI 수출가이드 챗봇</title>
+  <!-- Google Fonts: Pretendard / Noto Sans KR -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- TOP GLOBAL NOTICE BANNER -->
+  <div class="bg-brand-900 text-white text-xs px-4 py-2 flex flex-wrap items-center justify-between shadow-sm">
+    <div class="flex items-center space-x-2">
+      <span class="bg-blue-500 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Notice</span>
+      <span>본 서비스의 세금 및 물류비는 소규모 초보 사장님을 위한 시뮬레이션 가이드입니다. 최종 세무·통관은 공인 관세사 및 관세청 유니패스를 확인하세요.</span>
+    </div>
+    <div class="flex items-center space-x-3 mt-1 sm:mt-0 text-[11px] text-blue-200">
+      <span><i class="fa-solid fa-phone mr-1"></i>관세청 콜센터 125</span>
+      <span class="text-blue-400">|</span>
+      <span><i class="fa-solid fa-building mr-1"></i>KOTRA 1600-7119</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR (As designed in presentation header) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('trends')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-blue-500 flex items-center justify-center text-white font-black text-xl shadow-md shadow-blue-500/20">
+            <i class="fa-solid fa-earth-americas"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-1.5">
+              <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">이지</span>
+              <span class="text-xl font-extrabold tracking-tight text-slate-900">ExportEasy</span>
+            </div>
+            <p class="text-[10px] text-slate-500 font-medium">소상공인 AI 해외수출 도우미</p>
+          </div>
+        </div>
+
+        <!-- Center Nav Tabs -->
+        <nav class="hidden xl:flex items-center space-x-1">
+          <button onclick="switchTab('trends')" id="nav-trends" class="nav-btn active">
+            <i class="fa-solid fa-chart-line text-blue-600"></i>
+            <span>실시간 트렌드</span>
+            <span class="badge-live">LIVE</span>
+          </button>
+          <button onclick="switchTab('community')" id="nav-community" class="nav-btn">
+            <i class="fa-solid fa-users text-emerald-600"></i>
+            <span>사장님 실전 커뮤니티</span>
+            <span class="badge-new">NEW</span>
+          </button>
+          <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn">
+            <i class="fa-solid fa-clipboard-check text-indigo-600"></i>
+            <span>필수 서류 & 체크리스트</span>
+          </button>
+          <button onclick="switchTab('tariff')" id="nav-tariff" class="nav-btn">
+            <i class="fa-solid fa-calculator text-amber-600"></i>
+            <span>예상 관세 & 세금 계산기</span>
+          </button>
+          <button onclick="switchTab('shipping')" id="nav-shipping" class="nav-btn">
+            <i class="fa-solid fa-box text-cyan-600"></i>
+            <span>배송 물류비 & 마진 계산기</span>
+          </button>
+          <button onclick="switchTab('chatbot')" id="nav-chatbot" class="nav-btn">
+            <i class="fa-solid fa-robot text-purple-600"></i>
+            <span>AI 수출닥터 상담실</span>
+          </button>
+          <button onclick="switchTab('official')" id="nav-official" class="nav-btn">
+            <i class="fa-solid fa-landmark text-slate-600"></i>
+            <span>관세청 & 공식기관 안내소</span>
+          </button>
+        </nav>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center space-x-2">
+          <!-- UNI-PASS external button -->
+          <a href="https://unipass.customs.go.kr" target="_blank" rel="noopener noreferrer" 
+             class="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-300 transition">
+            <i class="fa-solid fa-external-link-alt text-slate-500 text-[11px]"></i>
+            <span>관세청 유니패스</span>
+          </a>
+
+          <!-- Quick Chatbot Trigger Button -->
+          <button onclick="switchTab('chatbot')" class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm hover:shadow transition">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>AI 수출닥터</span>
+          </button>
+
+          <!-- Plan Badge / Upgrade Button -->
+          <button onclick="openModal('pricingModal')" class="inline-flex items-center space-x-1 px-2.5 py-1.5 text-xs font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-lg transition">
+            <i class="fa-solid fa-crown text-amber-600"></i>
+            <span id="userPlanBadge">FREE</span>
+          </button>
+
+          <!-- Supabase Cloud DB Badge -->
+          <span id="supabaseStatusBadge" class="supabase-status-badge inline-flex items-center space-x-1.5 px-2.5 py-1 text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-lg shadow-sm transition" title="Supabase 클라우드 데이터베이스에 실시간 연동되어 있습니다.">
+            <i class="fa-solid fa-bolt text-emerald-600 mr-1 animate-pulse"></i>
+            <span>Supabase DB</span>
+          </span>
+
+          <!-- User Profile Button -->
+          <button onclick="openModal('userModal')" class="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-600 hover:bg-slate-300 transition" title="내 정보">
+            <i class="fa-solid fa-user text-sm"></i>
+          </button>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg focus:outline-none">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
+      <div class="flex items-center justify-between py-2 px-2 border-b border-slate-100 mb-2">
+        <span class="text-xs font-bold text-slate-500">데이터베이스 연동</span>
+        <span class="supabase-status-badge inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-lg">
+          <i class="fa-solid fa-bolt text-emerald-600 mr-1 animate-pulse"></i>
+          <span>Supabase DB</span>
+        </span>
+      </div>
+      <button onclick="switchTab('trends'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-chart-line text-blue-600 w-5"></i> 실시간 트렌드</button>
+      <button onclick="switchTab('community'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-users text-emerald-600 w-5"></i> 사장님 실전 커뮤니티</button>
+      <button onclick="switchTab('checklist'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-clipboard-check text-indigo-600 w-5"></i> 필수 서류 & 체크리스트</button>
+      <button onclick="switchTab('tariff'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-calculator text-amber-600 w-5"></i> 예상 관세 & 세금 계산기</button>
+      <button onclick="switchTab('shipping'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-box text-cyan-600 w-5"></i> 배송 물류비 & 마진 계산기</button>
+      <button onclick="switchTab('chatbot'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-robot text-purple-600 w-5"></i> AI 수출닥터 상담실</button>
+      <button onclick="switchTab('official'); toggleMobileMenu()" class="mobile-nav-btn"><i class="fa-solid fa-landmark text-slate-600 w-5"></i> 관세청 & 공식기관 안내소</button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: 실시간 트렌드 (LIVE) [Slide 6 Right & Slide 2]                      -->
+    <!-- ========================================================================= -->
+    <section id="tab-trends" class="tab-content active space-y-6">
+      <!-- Title & Country Filter Header -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 animate-pulse">
+                <i class="fa-solid fa-circle text-[8px] mr-1.5"></i> 실시간 LIVE 데이터
+              </span>
+              <span class="text-xs text-slate-400">최근 업데이트: 5분 전</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-900 mt-1">실시간 국가별 수출 트렌드 & 유망 아이템</h1>
+            <p class="text-sm text-slate-500">해외 전자상거래 시장의 급상승 검색어와 관세 및 HS CODE 혜택을 한눈에 파악하세요.</p>
+          </div>
+
+          <!-- Target Country Selector -->
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-bold text-slate-500 whitespace-nowrap">대상 국가 선택:</span>
+            <div class="inline-flex p-1 bg-slate-100 rounded-xl space-x-1" id="countryPills">
+              <button onclick="selectCountry('US')" class="country-pill active" data-country="US">🇺🇸 미국 (US)</button>
+              <button onclick="selectCountry('JP')" class="country-pill" data-country="JP">🇯🇵 일본 (JP)</button>
+              <button onclick="selectCountry('SG')" class="country-pill" data-country="SG">🇸🇬 싱가포르 (SG)</button>
+              <button onclick="selectCountry('EU')" class="country-pill" data-country="EU">🇪🇺 유럽 (EU)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-4">
+          <span class="text-xs font-bold text-slate-500 mr-2">품목 분야:</span>
+          <button onclick="filterCategory('all')" class="cat-pill active" data-cat="all">전체</button>
+          <button onclick="filterCategory('K-뷰티')" class="cat-pill" data-cat="K-뷰티">K-뷰티</button>
+          <button onclick="filterCategory('K-푸드')" class="cat-pill" data-cat="K-푸드">K-푸드</button>
+          <button onclick="filterCategory('K-패션')" class="cat-pill" data-cat="K-패션">K-패션</button>
+          <button onclick="filterCategory('K-굿즈')" class="cat-pill" data-cat="K-굿즈">K-굿즈</button>
+          <button onclick="filterCategory('라이프스타일')" class="cat-pill" data-cat="라이프스타일">라이프스타일</button>
+        </div>
+      </div>
+
+      <!-- Trend Items Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i class="fa-solid fa-fire text-amber-500"></i>
+            <span id="currentCountryTitle">미국 (USA) 실시간 급상승 키워드 & 유망 아이템</span>
+          </h2>
+          <span class="text-xs text-slate-500">총 6개 트렌드 키워드</span>
+        </div>
+
+        <div id="trendsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Platform Pick & Beginner Niche Section (From Slide 6) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Platform Picks (Amazon / TikTok Shop) -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+            <h3 class="font-bold text-slate-900 flex items-center space-x-2">
+              <i class="fa-solid fa-cart-shopping text-blue-600"></i>
+              <span id="platformHeader">미국 (USA) 주요 온라인 플랫폼별 픽 상품 및 공략 전략</span>
+            </h3>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">인기 전략</span>
+          </div>
+
+          <div id="platformCards" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Beginner Niche Pick (Slide 6 right bottom) -->
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center space-x-2 text-amber-800 font-extrabold text-sm mb-3">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i>
+              <span>초보 소상공인을 위한 커스텀 틈새(Niche) 아이템 3선</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              대기업이 진입하기 어려운 감성 디테일과 소량 제작 가능한 품목으로 마진율을 극대화하세요.
+            </p>
+            <ul id="nicheList" class="space-y-2 text-xs text-slate-700 font-medium">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+          <div class="mt-5 pt-4 border-t border-amber-200/60">
+            <button onclick="switchTab('chatbot')" class="w-full py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-sm">
+              <i class="fa-solid fa-comments"></i>
+              <span>내 아이템으로 AI 수출 가능성 진단받기</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: 사장님 실전 커뮤니티 (NEW) [Slide 8 & Flowchart]                    -->
+    <!-- ========================================================================= -->
+    <section id="tab-community" class="tab-content space-y-6">
+      <!-- Community Banner Header (From Slide 8) -->
+      <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <div class="inline-flex items-center space-x-2 bg-blue-500/20 border border-blue-400/30 px-3 py-1 rounded-full text-xs text-blue-200 font-semibold">
+              <i class="fa-solid fa-comments"></i>
+              <span>소상공인 수출 사장님 실전 경험 & 꿀팁 나눔터</span>
+            </div>
+            <div class="supabase-status-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              <i class="fa-solid fa-bolt text-emerald-400 mr-1.5 animate-pulse"></i>
+              <span>Supabase 실시간 클라우드 DB 연동</span>
+            </div>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">이유있는 실전 후기 & 수출 노하우 커뮤니티</h1>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            수출 성공 후기, 세관 통관 지연/실패 경험담, K-Packet 특송 꿀팁이 많은 곳! 국가별 인증 노하우를 실제 사장님들과 자유롭게 나누고 질문하세요.
+          </p>
+
+          <!-- Community Stats -->
+          <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/10 text-center sm:text-left">
+            <div>
+              <div class="text-xs text-blue-300 font-medium">누적 성공후기</div>
+              <div class="text-xl sm:text-2xl font-extrabold mt-0.5">575개 스토리</div>
+            </div>
+            <div>
+              <div class="text-xs text-blue-300 font-medium">소통 중인 사장님</div>
+              <div class="text-xl sm:text-2xl font-extrabold mt-0.5">8만 여명</div>
+            </div>
+            <div>
+              <div class="text-xs text-blue-300 font-medium">주요 공유 카테고리</div>
+              <div class="text-xl sm:text-2xl font-extrabold mt-0.5">뷰티/식품/패션/잡화</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute right-6 bottom-6 hidden lg:block">
+          <button onclick="openModal('newPostModal')" class="px-5 py-3 bg-blue-500 hover:bg-blue-400 text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-blue-500/30 transition flex items-center space-x-2">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>내 수출 후기 & 팁 작성하기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" id="communityCatPills">
+          <button onclick="filterCommunityCategory('all')" class="comm-cat-pill active" data-cat="all">전체</button>
+          <button onclick="filterCommunityCategory('꿀팁/노하우')" class="comm-cat-pill" data-cat="꿀팁/노하우">꿀팁/노하우</button>
+          <button onclick="filterCommunityCategory('수출신고후기')" class="comm-cat-pill" data-cat="수출신고후기">수출신고후기</button>
+          <button onclick="filterCommunityCategory('실패/주의사례')" class="comm-cat-pill" data-cat="실패/주의사례">실패/주의사례</button>
+          <button onclick="filterCommunityCategory('물류/배송후기')" class="comm-cat-pill" data-cat="물류/배송후기">물류/배송후기</button>
+          <button onclick="filterCommunityCategory('서류/인증정보')" class="comm-cat-pill" data-cat="서류/인증정보">서류/인증정보</button>
+        </div>
+
+        <!-- Search Bar & Write Button Mobile -->
+        <div class="flex items-center space-x-2">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+            <input type="text" id="communitySearch" oninput="searchCommunityPosts()" placeholder="키워드 검색 (MoCRA, K-Packet, 부가세...)"
+                   class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+          </div>
+          <button onclick="openModal('newPostModal')" class="lg:hidden px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold whitespace-nowrap">
+            <i class="fa-solid fa-pen mr-1"></i>글쓰기
+          </button>
+        </div>
+      </div>
+
+      <!-- Community Post Cards Feed -->
+      <div id="communityPostsList" class="space-y-4">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: 필수 서류 & 체크리스트 [Slide 4 & Flowchart]                        -->
+    <!-- ========================================================================= -->
+    <section id="tab-checklist" class="tab-content space-y-6">
+      <!-- Header Banner (From Slide 4) -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 mb-2">
+              1단계 필수 서류 마스터 - 초보 수출 기업 표준 가이드
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-2xl font-extrabold text-slate-900">수출 준비 필수 서류 & 체크리스트</h1>
+              <span class="supabase-status-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <i class="fa-solid fa-cloud text-emerald-600 mr-1"></i>Supabase 클라우드 동기화
+              </span>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">수출을 위해 구비해야 하는 6대 핵심 서류의 용도, 발급처, 작성법을 체크하고 진행 상황을 관리하세요.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openModal('invoiceGeneratorModal')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-file-invoice"></i>
+              <span>상업송장(Invoice) 자동 작성기</span>
+            </button>
+            <a href="https://unipass.customs.go.kr" target="_blank" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl border border-slate-300 transition flex items-center space-x-1">
+              <i class="fa-solid fa-building-columns"></i>
+              <span>관세청 유니패스 바로가기</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Progress Tracker Bar -->
+        <div class="pt-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+            <span>서류 준비 진행률</span>
+            <span id="checklistProgressText" class="text-blue-600">0 / 6 완료 (0%)</span>
+          </div>
+          <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+            <div id="checklistProgressBar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Essential Trade Documents Accordion / List (From Slide 4) -->
+      <div class="space-y-4" id="documentsList">
+        <!-- Doc 1: 사업자 통관고유부호 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-blue-300">
+          <div class="p-5 flex items-start justify-between cursor-pointer" onclick="toggleDocAccordion('doc-1')">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="check-doc-1" class="doc-checkbox mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" onclick="event.stopPropagation(); updateProgress(this.id, this.checked);">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">준비 단계</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">필수</span>
+                  <h3 class="font-bold text-slate-900 text-base">사업자 통관고유부호 (Customs Clearance Code for Business)</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">기업 명의로 물품을 공식 수출입하기 위해 관세청에서 부여받는 유일한 고유식별번호</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200" id="icon-doc-1"></i>
+          </div>
+
+          <div id="body-doc-1" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급처</span>
+                <span class="text-slate-600">관세청 전자통관시스템 유니패스 (UNI-PASS) 온라인 즉시 신청</span>
+              </div>
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급 비용</span>
+                <span class="text-emerald-600 font-bold">무료 (신청 즉시 발급 가능)</span>
+              </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-slate-200 leading-relaxed text-slate-700">
+              <span class="font-bold text-slate-900 block mb-1">상세 설명 및 필요성:</span>
+              개인이 해외직구할 때 '개인통관고유부호(P로 시작)'를 쓰듯, 사업자가 정식으로 수출하여 **국세청 부가세 영세율(0%) 환급** 및 **정부 수출실적**을 인정받으려면 반드시 사업자등록번호 기반 통관고유부호가 있어야 합니다.
+            </div>
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 leading-relaxed">
+              <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>
+              <strong>초보 사장님 주의 팁:</strong> 사업자등록증만 있다고 통관고유부호가 자동 발급되지 않습니다. 유니패스 사이트 상단 [업무지원] -> [통관고유부호] -> [신규발급] 메뉴에서 사업자 범용 공동인증서로 신청하세요.
+            </div>
+            <div class="pt-2 flex justify-end">
+              <a href="https://unipass.customs.go.kr" target="_blank" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs">
+                유니패스에서 무료 발급받기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doc 2: 상업송장 (Commercial Invoice) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-blue-300">
+          <div class="p-5 flex items-start justify-between cursor-pointer" onclick="toggleDocAccordion('doc-2')">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="check-doc-2" class="doc-checkbox mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" onclick="event.stopPropagation(); updateProgress(this.id, this.checked);">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">계약 단계</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">필수</span>
+                  <h3 class="font-bold text-slate-900 text-base">상업송장 (Commercial Invoice / CI)</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">물품의 영문 거래명세서이자 해외 세관에서 세금을 매길 때 기준이 되는 핵심 서류</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200" id="icon-doc-2"></i>
+          </div>
+
+          <div id="body-doc-2" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급처</span>
+                <span class="text-slate-600">수출자 (사장님 직접 작성) - 본 서비스의 자동 작성기 이용 가능</span>
+              </div>
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급 비용</span>
+                <span class="text-emerald-600 font-bold">무료 (본 웹의 인보이스 생성 기능 활용)</span>
+              </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-slate-200 leading-relaxed text-slate-700">
+              <span class="font-bold text-slate-900 block mb-1">상세 설명 및 필요성:</span>
+              수출자와 수입자의 인적사항, 상품명세, 수량, 단가, 총금액, 거래조건(Incoterms 2020), 원산지(Country of Origin), HS CODE 등을 영문으로 기재하는 가장 기본적인 무역 거래 서류입니다.
+            </div>
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 leading-relaxed">
+              <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>
+              <strong>초보 사장님 주의 팁 (언더밸류 금지):</strong> 수입국 관세를 줄여주겠다고 실제 판매가격보다 낮게 기재(Under-Value)하는 것은 국제 세관 밀수/탈세로 간주되어 전액 압류 및 막대한 벌금이 부과됩니다.
+            </div>
+            <div class="pt-2 flex justify-end">
+              <button onclick="openModal('invoiceGeneratorModal')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs">
+                영문 인보이스 자동 생성기 실행 <i class="fa-solid fa-wand-magic-sparkles ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doc 3: 포장명세서 (Packing List) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-blue-300">
+          <div class="p-5 flex items-start justify-between cursor-pointer" onclick="toggleDocAccordion('doc-3')">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="check-doc-3" class="doc-checkbox mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" onclick="event.stopPropagation(); updateProgress(this.id, this.checked);">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">출하 단계</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">필수</span>
+                  <h3 class="font-bold text-slate-900 text-base">포장명세서 (Packing List / PL)</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">화물의 포장 수량, 박스 번호, 순중량(Net Weight), 총중량(Gross Weight), 부피(CBM)를 명시한 서류</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200" id="icon-doc-3"></i>
+          </div>
+
+          <div id="body-doc-3" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급처</span>
+                <span class="text-slate-600">수출자 직접 작성</span>
+              </div>
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">작성 기준</span>
+                <span class="text-slate-700">상업송장(Invoice)과 화물 수량 및 포장 번호가 100% 일치해야 함</span>
+              </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-slate-200 leading-relaxed text-slate-700">
+              <span class="font-bold text-slate-900 block mb-1">상세 설명:</span>
+              세관 검사 시 세관원이 박스를 열어보지 않고도 몇 번 박스에 어떤 품목이 몇 개 들어있는지 확인할 수 있는 근거가 되며, 물류 운임 산정의 기초가 됩니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- Doc 4: 수출신고필증 (Export Declaration Certificate) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-blue-300">
+          <div class="p-5 flex items-start justify-between cursor-pointer" onclick="toggleDocAccordion('doc-4')">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="check-doc-4" class="doc-checkbox mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" onclick="event.stopPropagation(); updateProgress(this.id, this.checked);">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">통관 단계</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">필수</span>
+                  <h3 class="font-bold text-slate-900 text-base">수출신고필증 (수출면장, Export Declaration Certificate)</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">대한민국 관세청에 물품 수출을 공식 신고하고 정식 수리되었음을 증명하는 공인 서류</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200" id="icon-doc-4"></i>
+          </div>
+
+          <div id="body-doc-4" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급처</span>
+                <span class="text-slate-600">관세청 (UNI-PASS 전자신고) 또는 관세사 대행</span>
+              </div>
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700 block mb-1">발급 비용</span>
+                <span class="text-emerald-600 font-bold">직접 유니패스 전자신고 시 무료 / 관세사 의뢰 시 1~2만원</span>
+              </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-slate-200 leading-relaxed text-slate-700">
+              <span class="font-bold text-slate-900 block mb-1">상세 설명 및 필요성:</span>
+              이 서류가 있어야 물품이 정식으로 대한민국 국경을 통과할 수 있으며, 국세청 부가세 신고 시 **"영세율(매출세액 0%)"** 적용 및 수출실적 인정의 유일한 법적 근거가 됩니다.
+            </div>
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 leading-relaxed">
+              <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>
+              <strong>초보 사장님 주의 팁 (간이수출신고):</strong> 소규모 온라인 판매의 경우 FOB 400만원 이하 건은 복잡한 57개 항목 대신 <strong>"전자상거래 간이수출신고(12개 항목)"</strong>를 활용하면 1분 만에 무료로 면장을 발급받을 수 있습니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- Doc 5: 원산지증명서 (C/O) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-blue-300">
+          <div class="p-5 flex items-start justify-between cursor-pointer" onclick="toggleDocAccordion('doc-5')">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="check-doc-5" class="doc-checkbox mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" onclick="event.stopPropagation(); updateProgress(this.id, this.checked);">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">통관 단계</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700">선택 / 혜택</span>
+                  <h3 class="font-bold text-slate-900 text-base">원산지증명서 (C/O, Certificate of Origin)</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">해당 제품이 대한민국에서 생산·제조되었음을 증명하여 수입국에서 FTA 특혜관세(0%)를 적용받게 해주는 서류</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200" id="icon-doc-5"></i>
+          </div>
+
+          <div id="body-doc-5" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs">
+            <div class="p-4 bg-white rounded-xl border border-slate-200 leading-relaxed text-slate-700">
+              <span class="font-bold text-slate-900 block mb-1">상세 설명:</span>
+              미국, EU, 싱가포르 등 우리나라와 FTA가 체결된 국가로 수출할 때 한-미 FTA, 한-EU FTA 원산지증명서나 원산지 신고문구를 인보이스에 기재하면 수입국 세관에서 관세를 0%로 감면받을 수 있습니다. 대한상공회의소 또는 관세청에서 발급 가능합니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- Doc 6: 운송서류 (Air Waybill / B/L) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-blue-300">
+          <div class="p-5 flex items-start justify-between cursor-pointer" onclick="toggleDocAccordion('doc-6')">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="check-doc-6" class="doc-checkbox mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" onclick="event.stopPropagation(); updateProgress(this.id, this.checked);">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">선적 단계</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">필수</span>
+                  <h3 class="font-bold text-slate-900 text-base">운송서류 (Air Waybill / B/L, 항공운송장 / 선하증권)</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">물류사/선사에서 화물을 수령하여 운송 계약이 체결되었음을 증명하는 서류 (우체국 EMS 운송장, 특송 AWB 등)</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200" id="icon-doc-6"></i>
+          </div>
+
+          <div id="body-doc-6" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs">
+            <div class="p-4 bg-white rounded-xl border border-slate-200 leading-relaxed text-slate-700">
+              <span class="font-bold text-slate-900 block mb-1">상세 설명:</span>
+              소상공인 전자상거래 수출에서는 우체국 EMS 송장번호, K-Packet 송장번호, DHL/FedEx의 AWB 번호가 바로 이 운송서류 역할을 합니다. 배달 추적 및 통관 번호 연동 시 필수적입니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: 예상 관세 & 세금 계산기 [Slide 5 Right & Slide 7]                  -->
+    <!-- ========================================================================= -->
+    <section id="tab-tariff" class="tab-content space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h1 class="text-2xl font-extrabold text-slate-900">예상 관세 & 세금 계산기 (De Minimis & Duty)</h1>
+        <p class="text-sm text-slate-500 mt-1">수출 대상국과 취급 품목을 선택하면 해당 국가의 소액 면세 규정 및 예상 관세·부가세를 실시간으로 시뮬레이션합니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Form (Left 7 Cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <!-- Step 1: Destination Country -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">1. 수출 대상국 선택</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="tariffCountryOptions">
+              <button type="button" onclick="setTariffCountry('US', 800, '미국 (USA)')" class="tariff-ctry-btn active" data-ctry="US">
+                <span class="text-lg">🇺🇸</span>
+                <span class="font-bold text-xs block">미국 (US)</span>
+                <span class="text-[10px] text-blue-600 block">$800 면세</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('JP', 90, '일본 (Japan)')" class="tariff-ctry-btn" data-ctry="JP">
+                <span class="text-lg">🇯🇵</span>
+                <span class="font-bold text-xs block">일본 (JP)</span>
+                <span class="text-[10px] text-slate-500 block">10,000엔 면세</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('SG', 300, '싱가포르 (SG)')" class="tariff-ctry-btn" data-ctry="SG">
+                <span class="text-lg">🇸🇬</span>
+                <span class="font-bold text-xs block">싱가포르 (SG)</span>
+                <span class="text-[10px] text-slate-500 block">GST 9%</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('EU', 0, '유럽연합 (EU)')" class="tariff-ctry-btn" data-ctry="EU">
+                <span class="text-lg">🇪🇺</span>
+                <span class="font-bold text-xs block">유럽연합 (EU)</span>
+                <span class="text-[10px] text-slate-500 block">VAT 19~23%</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('AU', 650, '호주 (AU)')" class="tariff-ctry-btn" data-ctry="AU">
+                <span class="text-lg">🇦🇺</span>
+                <span class="font-bold text-xs block">호주 (AU)</span>
+                <span class="text-[10px] text-slate-500 block">1,000 AUD</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('VN', 40, '베트남 (VN)')" class="tariff-ctry-btn" data-ctry="VN">
+                <span class="text-lg">🇻🇳</span>
+                <span class="font-bold text-xs block">베트남 (VN)</span>
+                <span class="text-[10px] text-slate-500 block">100만 동</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('GB', 170, '영국 (GB)')" class="tariff-ctry-btn" data-ctry="GB">
+                <span class="text-lg">🇬🇧</span>
+                <span class="font-bold text-xs block">영국 (UK)</span>
+                <span class="text-[10px] text-slate-500 block">GBP 135</span>
+              </button>
+              <button type="button" onclick="setTariffCountry('CA', 15, '캐나다 (CA)')" class="tariff-ctry-btn" data-ctry="CA">
+                <span class="text-lg">🇨🇦</span>
+                <span class="font-bold text-xs block">캐나다 (CA)</span>
+                <span class="text-[10px] text-slate-500 block">CAD 20</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Major Export Categories & HS CODE -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">2. 주요 수출 카테고리 & 대표 HS CODE 선택</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="tariffCategoryPreset">
+              <button type="button" onclick="setTariffCategory('K-뷰티 기초/색조 화장품', '3304.99', 0, 7.5)" class="tariff-preset-btn active">
+                <span class="font-bold text-slate-900 block">K-뷰티 기초/색조 화장품</span>
+                <span class="text-[11px] text-slate-500">예시 HS: 3304.99 (기본관세 0~4.5%)</span>
+              </button>
+              <button type="button" onclick="setTariffCategory('K-패션 의류 및 잡화', '6109.10', 12, 10)" class="tariff-preset-btn">
+                <span class="font-bold text-slate-900 block">K-패션 의류 및 잡화</span>
+                <span class="text-[11px] text-slate-500">예시 HS: 6109.10 (면 티셔츠 / 기본관세 12%)</span>
+              </button>
+              <button type="button" onclick="setTariffCategory('K-푸드 가공식품 / 스낵 / 소스', '1902.30', 6.4, 0)" class="tariff-preset-btn">
+                <span class="font-bold text-slate-900 block">K-푸드 가공식품 / 스낵 / 소스</span>
+                <span class="text-[11px] text-slate-500">예시 HS: 1902.30 (라면/스낵 / 기본관세 6.4%)</span>
+              </button>
+              <button type="button" onclick="setTariffCategory('K-POP 굿즈 / 음반 / 캐릭터 문구', '4911.99', 0, 0)" class="tariff-preset-btn">
+                <span class="font-bold text-slate-900 block">K-POP 굿즈 / 음반 / 캐릭터 문구</span>
+                <span class="text-[11px] text-slate-500">예시 HS: 4911.99 (포토카드/기본관세 0%)</span>
+              </button>
+              <button type="button" onclick="setTariffCategory('소형 전자기기 / 모바일 액세서리', '8504.40', 2.5, 0)" class="tariff-preset-btn">
+                <span class="font-bold text-slate-900 block">소형 전자기기 / 모바일 액세서리</span>
+                <span class="text-[11px] text-slate-500">예시 HS: 8504.40 (충전기/어댑터 / 기본관세 2.5%)</span>
+              </button>
+              <button type="button" onclick="setTariffCategory('수공예품 / 인테리어 리빙 / 주방용품', '6912.00', 5.5, 0)" class="tariff-preset-btn">
+                <span class="font-bold text-slate-900 block">수공예품 / 인테리어 리빙 / 주방용품</span>
+                <span class="text-[11px] text-slate-500">예시 HS: 6912.00 (도자기 컵 / 기본관세 5.5%)</span>
+              </button>
+            </div>
+
+            <!-- Manual HS Code input -->
+            <div class="mt-3 flex items-center space-x-2">
+              <span class="text-xs text-slate-500 whitespace-nowrap">직접 입력:</span>
+              <input type="text" id="manualHsCode" placeholder="HS CODE 6자리 (예: 3304.99)" value="3304.99" class="text-xs px-3 py-1.5 border border-slate-200 rounded-lg flex-1">
+              <input type="number" id="manualTariffRate" placeholder="관세율%" value="0" class="text-xs px-3 py-1.5 border border-slate-200 rounded-lg w-20">
+            </div>
+          </div>
+
+          <!-- Step 3: Value & Shipping Cost Inputs -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">3. 물품 금액 및 운송 비용 입력</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <span class="text-xs text-slate-600 block mb-1">순수 물품 금액 (USD)</span>
+                <div class="relative">
+                  <span class="absolute left-3 top-2 text-xs text-slate-400 font-bold">$</span>
+                  <input type="number" id="tariffPriceUsd" value="150" oninput="calculateTariff()" class="w-full pl-7 pr-3 py-1.5 text-xs font-bold border border-slate-200 rounded-xl">
+                </div>
+              </div>
+              <div>
+                <span class="text-xs text-slate-600 block mb-1">국제 운송비 (USD)</span>
+                <div class="relative">
+                  <span class="absolute left-3 top-2 text-xs text-slate-400 font-bold">$</span>
+                  <input type="number" id="tariffShippingUsd" value="25" oninput="calculateTariff()" class="w-full pl-7 pr-3 py-1.5 text-xs font-bold border border-slate-200 rounded-xl">
+                </div>
+              </div>
+              <div>
+                <span class="text-xs text-slate-600 block mb-1">적하보험료 (USD)</span>
+                <div class="relative">
+                  <span class="absolute left-3 top-2 text-xs text-slate-400 font-bold">$</span>
+                  <input type="number" id="tariffInsuranceUsd" value="0" oninput="calculateTariff()" class="w-full pl-7 pr-3 py-1.5 text-xs font-bold border border-slate-200 rounded-xl">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Result Card (Right 5 Cols - Match Slide 5) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <span class="text-xs font-bold text-blue-300">예상 세액 시뮬레이션 결과</span>
+              <span id="tariffResultCountry" class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-200">US 미국 (USA)</span>
+            </div>
+
+            <!-- De Minimis Status Banner -->
+            <div id="deMinimisBadge" class="mt-4 p-3 bg-emerald-500/20 border border-emerald-500/40 rounded-xl flex items-center space-x-2 text-emerald-300">
+              <i class="fa-solid fa-circle-check text-base"></i>
+              <div>
+                <span class="text-xs font-black block">소액 면세 (De Minimis) 적용 대상!</span>
+                <span class="text-[11px] text-emerald-200/80">과세가격이 면세 한도 이내이므로 관세 및 세금이 발생하지 않습니다.</span>
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="mt-5 space-y-2.5 text-xs">
+              <div class="flex justify-between text-slate-300">
+                <span>과세가격 (CIF = 물품가액 + 운송비 + 보험료)</span>
+                <span class="font-bold text-white" id="resCifUsd">$175.00 USD (약 241,500원)</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>예상 관세 (기본세율)</span>
+                <span class="font-bold text-white" id="resDutyUsd">$0.00 USD</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>현지 부가세/소비세 (VAT/GST)</span>
+                <span class="font-bold text-white" id="resVatUsd">$0.00 USD</span>
+              </div>
+            </div>
+
+            <!-- Big Total Tax Box -->
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-slate-400 block">총 예상 세금액 (현지)</span>
+                <div class="text-2xl font-black text-emerald-400" id="resTotalTaxUsd">$0.00 USD</div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-400 block">원화 환산 약</span>
+                <div class="text-lg font-bold text-white" id="resTotalTaxKrw">약 0 원</div>
+              </div>
+            </div>
+
+            <!-- CTA button to Chatbot -->
+            <div class="mt-6">
+              <button onclick="askDoctorAboutItem()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm">
+                <i class="fa-solid fa-robot"></i>
+                <span>이 품목 AI 수출닥터에게 정밀 상담받기</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- FTA 0% Benefit Tip Box -->
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1.5">
+            <div class="font-bold text-blue-900 flex items-center space-x-1.5">
+              <i class="fa-solid fa-file-shield text-blue-600"></i>
+              <span>FTA 원산지증명서(C/O) 발급 시 특혜관세(0%) 적용 가능 팁</span>
+            </div>
+            <p class="leading-relaxed text-slate-600 text-[11px]">
+              소액면세 한도를 초과하더라도 우리나라와 FTA가 체결된 국가(미국, EU 등)의 경우 한국산 원산지증명 서류를 구비하면 기본관세를 0%로 감면받을 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: 배송 물류비 & 마진 계산기 [Slide 5 Left]                            -->
+    <!-- ========================================================================= -->
+    <section id="tab-shipping" class="tab-content space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center space-x-2 text-cyan-700 text-xs font-bold mb-1">
+          <span>2단계 해외 배송비 & 마진 계산기</span>
+          <span>•</span>
+          <span>실중량 vs 부피무게 비교</span>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900">국제 배송 물류비 견적 & 실수령 마진 분석</h1>
+        <p class="text-sm text-slate-500 mt-1">박스 규격을 입력하면 실중량과 부피무게를 비교하여 실제 청구 운량을 계산하고, 우체국 EMS/특송/포워딩 운임과 최종 마진율을 계산합니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Packaging Box Input (Left 6 Cols) -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+            <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+              <i class="fa-solid fa-box-open text-cyan-600"></i>
+              <span>포장 박스 크기 및 무게 입력</span>
+            </h3>
+
+            <!-- Dimension Inputs -->
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">가로 길 (Length)</label>
+                <div class="relative">
+                  <input type="number" id="boxLength" value="25" oninput="calculateShipping()" class="w-full pr-8 pl-3 py-1.5 text-xs font-bold border border-slate-200 rounded-xl">
+                  <span class="absolute right-3 top-2 text-[11px] text-slate-400">cm</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">세로 너비 (Width)</label>
+                <div class="relative">
+                  <input type="number" id="boxWidth" value="20" oninput="calculateShipping()" class="w-full pr-8 pl-3 py-1.5 text-xs font-bold border border-slate-200 rounded-xl">
+                  <span class="absolute right-3 top-2 text-[11px] text-slate-400">cm</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">상자 높이 (Height)</label>
+                <div class="relative">
+                  <input type="number" id="boxHeight" value="15" oninput="calculateShipping()" class="w-full pr-8 pl-3 py-1.5 text-xs font-bold border border-slate-200 rounded-xl">
+                  <span class="absolute right-3 top-2 text-[11px] text-slate-400">cm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gross Weight Input -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">실제 화물 무게 (Gross Weight)</label>
+              <div class="relative">
+                <input type="number" step="0.1" id="boxGrossWeight" value="1.2" oninput="calculateShipping()" class="w-full pr-8 pl-3 py-2 text-sm font-black border border-slate-200 rounded-xl text-blue-600">
+                <span class="absolute right-3 top-2.5 text-xs text-slate-500 font-bold">kg</span>
+              </div>
+            </div>
+
+            <!-- Calculated Metrics Box -->
+            <div class="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
+              <div>
+                <span class="text-[10px] text-slate-500 block">화물 부피 (CBM)</span>
+                <span class="text-xs font-bold text-slate-800" id="resCbm">0.0075 CBM</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 block">우체국 부피무게(/6000)</span>
+                <span class="text-xs font-bold text-slate-800" id="resVolWeightPost">1.25 kg</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 block">상업특송 부피무게(/5000)</span>
+                <span class="text-xs font-bold text-slate-800" id="resVolWeightExpress">1.50 kg</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 leading-relaxed">
+              <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>
+              <strong>초보 사장님 필수 상식:</strong> 국제 물류사는 저울로 잰 실중량과 상자 부피로 계산한 부피무게 중 <strong>더 큰 쪽(청구 중량)</strong>을 기준으로 배송 요금을 청구합니다!
+            </div>
+          </div>
+
+          <!-- Net Margin Simulator (Bottom Left - Match Slide 5) -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+              <i class="fa-solid fa-coins text-emerald-600"></i>
+              <span>해외판매 순마진 (Net Margin) 시뮬레이터</span>
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="text-slate-600 block mb-1">해외 판매가 (USD)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2 text-slate-400 font-bold">$</span>
+                  <input type="number" id="marginSaleUsd" value="45" oninput="calculateMargin()" class="w-full pl-7 pr-3 py-1.5 font-bold border border-slate-200 rounded-xl">
+                </div>
+              </div>
+              <div>
+                <label class="text-slate-600 block mb-1">상품 매입/제조원가 (KRW)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2 text-slate-400 font-bold">₩</span>
+                  <input type="number" id="marginCostKrw" value="15000" oninput="calculateMargin()" class="w-full pl-7 pr-3 py-1.5 font-bold border border-slate-200 rounded-xl">
+                </div>
+              </div>
+              <div>
+                <label class="text-slate-600 block mb-1">플랫폼/결제 수수료 (%)</label>
+                <div class="relative">
+                  <input type="number" id="marginFeeRate" value="12" oninput="calculateMargin()" class="w-full pr-8 pl-3 py-1.5 font-bold border border-slate-200 rounded-xl">
+                  <span class="absolute right-3 top-2 text-slate-400">%</span>
+                </div>
+              </div>
+              <div>
+                <label class="text-slate-600 block mb-1">적용 환율 (USD/KRW)</label>
+                <input type="number" id="marginExchangeRate" value="1380" oninput="calculateMargin()" class="w-full px-3 py-1.5 font-bold border border-slate-200 rounded-xl">
+              </div>
+            </div>
+
+            <!-- Margin Output Box -->
+            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="text-xs text-slate-600 block">최종 예상 순마진 (건당)</span>
+                <div class="text-xl font-black text-emerald-700" id="resNetMarginKrw">21,084 원 ($15.28)</div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-600 block">순마진율</span>
+                <div class="text-2xl font-black text-emerald-600" id="resNetMarginPercent">33.9%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Cost Comparison Table (Right 6 Cols - Match Slide 5) -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+              <i class="fa-solid fa-truck-fast text-blue-600"></i>
+              <span>운송 플랜별 예상 운임 비교표</span>
+            </h3>
+            <span class="text-xs text-slate-500" id="shippingDestLabel">목적지: 🇺🇸 미국 (USA)</span>
+          </div>
+
+          <div id="shippingPlansList" class="space-y-3">
+            <!-- Dynamically populated by app.js -->
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>* 실제 요율은 환율 및 분기별 유류할증료에 따라 변동될 수 있습니다.</span>
+            <a href="https://ems.epost.go.kr" target="_blank" class="text-blue-600 font-bold hover:underline">
+              우체국 공식 요금표 조회 <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 6: AI 수출닥터 상담실 [Slide 6 Left & Slide 10, Flowchart]            -->
+    <!-- ========================================================================= -->
+    <section id="tab-chatbot" class="tab-content space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[780px] overflow-hidden">
+        <!-- Chat Header -->
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-purple-500/20">
+              <i class="fa-solid fa-user-doctor text-lg"></i>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <h2 class="font-extrabold text-slate-900 text-base">1:1 AI 수출 컨설턴트: 수출닥터 (ExportDoctor)</h2>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Gemini AI 연동</span>
+              </div>
+              <p class="text-xs text-slate-500">수출 서류, 통관 요건, HS CODE, 관세부과, 물류비 절감 팁을 실시간으로 답변해 드립니다.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <!-- Free Chat Usage Indicator -->
+            <div class="hidden sm:flex items-center space-x-1.5 px-3 py-1 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700">
+              <span>질문 잔여:</span>
+              <span id="chatQuotaBadge" class="text-blue-600 font-bold">3회 / 3회</span>
+            </div>
+
+            <!-- Gemini API Key button -->
+            <button onclick="openModal('geminiApiKeyModal')" class="p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-200 transition" title="Gemini API Key 설정">
+              <i class="fa-solid fa-key text-xs"></i>
+            </button>
+
+            <!-- Reset Chat -->
+            <button onclick="resetChat()" class="p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-200 transition" title="대화 초기화">
+              <i class="fa-solid fa-rotate-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Question Chips (From Slide 6) -->
+        <div class="px-4 py-2.5 bg-blue-50/70 border-b border-blue-100 flex items-center space-x-2 overflow-x-auto text-xs whitespace-nowrap">
+          <span class="text-[11px] font-bold text-blue-900 flex items-center">
+            <i class="fa-solid fa-bolt mr-1 text-amber-500"></i> 초보 사장님들이 가장 많이 묻는 추천 질문:
+          </span>
+          <button onclick="sendQuickPrompt('미국 아마존에 화장품 첫 수출 시 FDA MoCRA 필수 서류 알려줘')" class="quick-chip">
+            미국 아마존에 화장품 첫 수출 시 FDA MoCRA 필수 서류
+          </button>
+          <button onclick="sendQuickPrompt('간이수출신고 400만원 이하와 일반수출신고 차이점과 세무 혜택은?')" class="quick-chip">
+            간이수출신고 400만원 이하 혜택
+          </button>
+          <button onclick="sendQuickPrompt('내 상품의 정확한 HS CODE 6단위/10단위 찾는 가장 쉬운 방법')" class="quick-chip">
+            정확한 HS CODE 찾는 방법
+          </button>
+          <button onclick="sendQuickPrompt('주요 국가별 소액 면세(De Minimis) 한도와 주의할 점')" class="quick-chip">
+            미국, 일본, EU 국가별 소액 면세 한도
+          </button>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 bg-slate-50/30">
+          <!-- Default Bot Greeting -->
+          <div class="flex items-start space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="bg-white p-4 rounded-2xl rounded-tl-sm border border-slate-200 shadow-sm max-w-2xl text-xs leading-relaxed text-slate-800 space-y-2">
+              <p class="font-bold text-slate-900">
+                안녕하세요, 사장님! 대한민국 소상공인 해외수출 매치판매 전문 AI 컨설턴트 <strong>'수출닥터'</strong>입니다. 🇰🇷 ✈️
+              </p>
+              <p>
+                아마존, 쇼피, 라쿠텐, 큐텐, 엣시 등 해외 판매가 처음이신가요?<br>
+                궁금하신 점을 편하게 물어보시면 맞춤형으로 안내해 드립니다:
+              </p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                <li><strong>필수 서류</strong>: 사업자 통관고유부호, 상업송장(Invoice), 원산지증명서(C/O)</li>
+                <li><strong>세금 & 통관</strong>: 미국/일본/EU 등 국가별 관세율 및 소액면세(De Minimis) 혜택</li>
+                <li><strong>국제 배송</strong>: 우체국 EMS, K-Packet, 특송(DHL/FedEx) 및 부피무게 절감 팁</li>
+                <li><strong>국가별 필수 규제</strong>: 화장품 FDA/CPNP, 식품 FDA, 전자기기 CE/FCC</li>
+              </ul>
+              <div class="pt-2 text-[11px] text-slate-400 border-t border-slate-100">
+                * 본 안내는 일반적인 무역 가이드라인이며, 최종 세액 및 세법 확정은 관세청 유니패스(UNI-PASS) 및 공인 관세사를 통해 확인하시기 바랍니다.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <div class="p-4 bg-white border-t border-slate-200">
+          <form id="chatForm" onsubmit="handleChatSubmit(event)" class="flex items-center space-x-2">
+            <input type="text" id="chatInput" placeholder="예: 미국 아마존에 화장품 첫 수출 시 필요한 서류와 FDA 등록 절차가 궁금해요..."
+                   class="flex-1 px-4 py-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+            <button type="submit" id="chatSendBtn" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center space-x-1 shadow-sm">
+              <span>전송</span>
+              <i class="fa-solid fa-paper-plane text-[11px]"></i>
+            </button>
+          </form>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2 px-1">
+            <span>AI 정보는 참고용 가이드라인이며, 공인 통관은 관세청 유니패스에서 확인하세요.</span>
+            <button onclick="switchTab('official')" class="text-blue-600 hover:underline">관세청 유니패스 바로가기 &gt;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 7: 관세청 & 공식기관 안내소 [Slide 7]                                 -->
+    <!-- ========================================================================= -->
+    <section id="tab-official" class="tab-content space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center space-x-2 text-slate-500 text-xs font-bold mb-1">
+          <i class="fa-solid fa-shield-halved text-blue-600"></i>
+          <span>정부 및 공인기관 공식 검증 센터</span>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900">초보 사장님을 위한 공인 무역·통관 사이트 안내</h1>
+        <p class="text-sm text-slate-500 mt-1">
+          해외수출은 상대국의 통관법과 관세법이 엄격히 적용되는 법적 상거래입니다. 인터넷 정보나 비공식 채널에만 의존하지 마시고, 관세청 및 KOTRA 등 국가 공인 사이트에서 품목분류(HS CODE)와 관세율, 수출요건을 인허가 전에 최종 검증하세요.
+        </p>
+
+        <!-- Hotlines Banner (From Slide 7) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100">
+          <div class="p-3 bg-blue-50 rounded-xl border border-blue-200 flex items-center space-x-3">
+            <i class="fa-solid fa-headset text-blue-600 text-xl"></i>
+            <div>
+              <span class="text-[11px] text-slate-500 block font-semibold">관세청 무료 콜센터</span>
+              <span class="text-sm font-extrabold text-blue-900">국번없이 125</span>
+              <span class="text-[10px] text-slate-400 block">(평일 09:00~18:00 해외특송/통관 무료 상담)</span>
+            </div>
+          </div>
+          <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center space-x-3">
+            <i class="fa-solid fa-phone text-emerald-600 text-xl"></i>
+            <div>
+              <span class="text-[11px] text-slate-500 block font-semibold">중소기업 수출지원 KOTRA</span>
+              <span class="text-sm font-extrabold text-emerald-900">1600-7119</span>
+              <span class="text-[10px] text-slate-400 block">(해외 시장 정보 및 바이어 매칭 무료)</span>
+            </div>
+          </div>
+          <div class="p-3 bg-purple-50 rounded-xl border border-purple-200 flex items-center space-x-3">
+            <i class="fa-solid fa-book text-purple-600 text-xl"></i>
+            <div>
+              <span class="text-[11px] text-slate-500 block font-semibold">HS CODE 사전심사</span>
+              <span class="text-sm font-extrabold text-purple-900">관세평가분류원</span>
+              <span class="text-[10px] text-slate-400 block">(품목분류 유권해석 법적 효력 인정)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Official Portals Grid (From Slide 7) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Site 1: 관세청 전자통관시스템 (UNI-PASS) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded">정부 공인 통관 필수</span>
+              <span class="text-xs text-slate-400">정부 공식 전자통관 포털</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">관세청 전자통관시스템 (UNI-PASS)</h3>
+            <p class="text-xs text-slate-500 mt-1">사업자 통관고유부호 무료 신청, 수출신고서 접수(간이수출/일반수출), 수출신고필증(수출면장) 발급, 관세환급 신청</p>
+
+            <div class="mt-4 p-3 bg-slate-50 rounded-xl text-xs space-y-1.5 text-slate-700">
+              <span class="font-bold text-slate-900 block">초보 사장님 핵심 활용 포인트:</span>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-blue-600 text-[10px]"></i>
+                <span>사업자 통관고유부호 신청 (무료)</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-blue-600 text-[10px]"></i>
+                <span>수출신고서 작성 및 이력조회/조회</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-blue-600 text-[10px]"></i>
+                <span>수출신고필증 즉시 발급</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-blue-600 text-[10px]"></i>
+                <span>HS 품목분류 정보 검색</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">국번없이 125 (해외: +82-2-2181-1700)</span>
+            <a href="https://unipass.customs.go.kr" target="_blank" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">
+              공식 사이트 방문 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Site 2: 관세평가분류원 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-0.5 rounded">품목분류(HS CODE) 공인 심사기관</span>
+              <span class="text-xs text-slate-400">공식 전문 심사기관</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">관세평가분류원 (Customs Valuation and Classification Institute)</h3>
+            <p class="text-xs text-slate-500 mt-1">내 상품의 정확한 세번(HS CODE 10단위)을 법적으로 확정받는 '품목분류 사전심사 제도'를 운영하는 관세청 산하 전문기관</p>
+
+            <div class="mt-4 p-3 bg-slate-50 rounded-xl text-xs space-y-1.5 text-slate-700">
+              <span class="font-bold text-slate-900 block">초보 사장님 핵심 활용 포인트:</span>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-purple-600 text-[10px]"></i>
+                <span>초보 사장님 핵심 활용 포인트</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-purple-600 text-[10px]"></i>
+                <span>품목분류 사전심사 신청</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-purple-600 text-[10px]"></i>
+                <span>기존 품목분류 데이터베이스 검색</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-purple-600 text-[10px]"></i>
+                <span>수출입 물품관세 정량화</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">042-714-7510</span>
+            <a href="https://cvci.customs.go.kr" target="_blank" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition">
+              공식 사이트 방문 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Site 3: KOTRA 무역투자24 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded">해외진출 & 규제정보</span>
+              <span class="text-xs text-slate-400">중소기업 해외진출 및 바이어 상담</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">KOTRA 무역투자24 (대한무역투자진흥공사)</h3>
+            <p class="text-xs text-slate-500 mt-1">전 세계 84개국 129개 무역관을 통한 국가별 수입 규제(FDA CE 등), 현지 시장 트렌드, 수출 멘토링 및 해외 바이어 매칭 지원</p>
+
+            <div class="mt-4 p-3 bg-slate-50 rounded-xl text-xs space-y-1.5 text-slate-700">
+              <span class="font-bold text-slate-900 block">초보 사장님 핵심 활용 포인트:</span>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-emerald-600 text-[10px]"></i>
+                <span>국가별 해외시장 뉴스 및 수입 규제 분석</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-emerald-600 text-[10px]"></i>
+                <span>수출 1:1 바우처 및 멘토링</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-emerald-600 text-[10px]"></i>
+                <span>글로벌 온라인 유통망 입점 지원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">1600-7119 (해외진출 종합안내)</span>
+            <a href="https://www.kotra.or.kr" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+              공식 사이트 방문 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Site 4: 한국무역협회 트레이드내비 (Trade-Navi) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded">글로벌 관세율 & FTA 조회</span>
+              <span class="text-xs text-slate-400">통합 무역정보 및 FTA 관세 포털</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">한국무역협회 트레이드내비 (Trade-Navi)</h3>
+            <p class="text-xs text-slate-500 mt-1">전 세계 160여 개국의 관세율, FTA 특혜세율, 수입 요건 및 비관세 장벽 정보를 품목별로 한눈에 비교 검색할 수 있습니다.</p>
+
+            <div class="mt-4 p-3 bg-slate-50 rounded-xl text-xs space-y-1.5 text-slate-700">
+              <span class="font-bold text-slate-900 block">초보 사장님 핵심 활용 포인트:</span>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-indigo-600 text-[10px]"></i>
+                <span>국가별 관세율 및 FTA 협정세율 비교</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-indigo-600 text-[10px]"></i>
+                <span>수입 규제 및 기술장벽(TBT) 통보</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-check text-indigo-600 text-[10px]"></i>
+                <span>품목 세번 여부 검수</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">1566-5114</span>
+            <a href="https://www.tradenavi.or.kr" target="_blank" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">
+              공식 사이트 방문 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOTRA Overseas Certification Search (KOTRA overseasAuthInfo Open API) -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">공공데이터 KOTRA API 연계</span>
+              <span class="text-xs text-slate-400">국가별 필수 규격·인증·허가 정보</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">해외 규격 인증 정보 실시간 조회 (KOTRA overseasAuthInfo)</h3>
+            <p class="text-xs text-slate-500">미국 FDA MoCRA, 유럽 CE, CPNP, 일본 PSE, 후생성 등 국가별 필수 수출 규제 요건과 소요 비용을 검색하세요.</p>
+          </div>
+
+          <!-- Search controls -->
+          <div class="flex items-center space-x-2">
+            <select id="authCountryFilter" onchange="searchOverseasAuth()" class="text-xs p-2 border border-slate-200 rounded-xl font-bold bg-slate-50">
+              <option value="">전체 국가</option>
+              <option value="US">🇺🇸 미국 (US)</option>
+              <option value="EU">🇪🇺 유럽연합 (EU)</option>
+              <option value="JP">🇯🇵 일본 (JP)</option>
+            </select>
+            <div class="relative w-48 sm:w-60">
+              <input type="text" id="authSearchInput" onkeyup="if(event.key==='Enter') searchOverseasAuth()" placeholder="인증명 검색 (FDA, CE, PSE...)" class="w-full text-xs pl-8 pr-3 py-2 border border-slate-200 rounded-xl">
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-xs text-slate-400"></i>
+            </div>
+            <button onclick="searchOverseasAuth()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold whitespace-nowrap shadow-sm">
+              조회
+            </button>
+          </div>
+        </div>
+
+        <div id="overseasAuthStatusMsg" class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span id="authDataSource">데이터 소스: KOTRA Open API (data.go.kr)</span>
+          <span id="authCountBadge">조회 결과: 7건</span>
+        </div>
+
+        <!-- Live Auth Items Container -->
+        <div id="overseasAuthContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- 3-Step HS CODE Tip (From Slide 7 right bottom) -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-200">
+        <h4 class="font-bold text-amber-900 text-sm flex items-center space-x-2 mb-2">
+          <i class="fa-solid fa-circle-question text-amber-600"></i>
+          <span>관세청 유니패스에서 내 상품 HS CODE 검색하는 3단계 팁</span>
+        </h4>
+        <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+          <li>관세청 유니패스(unipass.customs.go.kr) 상단 메뉴에서 <strong>[정보조회] → [품목분류] → [품목정보]</strong>로 이동합니다.</li>
+          <li>내 제품의 핵심 키워드(예: 마스크팩, 원피스, 텀블러, 라면 등)를 한글로 검색하여 유사한 10단위 세번(HSK)을 조회합니다.</li>
+          <li>정확한 판단이 어렵거나 신제품인 경우, <strong>관세평가분류원 품목분류 사전심사 제도</strong>를 통해 법적 효력이 있는 공식 세번을 무료/저렴하게 확정받으실 수 있습니다.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: 상업송장(Commercial Invoice) & PL 자동 작성기                       -->
+  <!-- ========================================================================= -->
+  <div id="invoiceGeneratorModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-4xl max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i class="fa-solid fa-file-invoice text-blue-600"></i>
+            <span>상업송장(Commercial Invoice) & 포장명세서 자동 작성기</span>
+          </h2>
+          <p class="text-xs text-slate-500">정보를 입력하면 국제 표준 영문 Commercial Invoice 양식이 즉시 생성되며 출력/인쇄할 수 있습니다.</p>
+        </div>
+        <button onclick="closeModal('invoiceGeneratorModal')" class="text-slate-400 hover:text-slate-700 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Form & Live Preview) -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-6">
+        <!-- Input fields -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Shipper -->
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <span class="font-bold text-slate-900 block"><i class="fa-solid fa-user-tie text-blue-600 mr-1"></i>판매자 (Shipper / Exporter)</span>
+            <input type="text" id="invShipperName" value="K-GLOBAL BEAUTY CO., LTD." placeholder="회사 영문 상호" class="w-full p-2 border border-slate-200 rounded-lg">
+            <input type="text" id="invShipperAddress" value="123, Teheran-ro, Gangnam-gu, Seoul, Korea" placeholder="영문 주소" class="w-full p-2 border border-slate-200 rounded-lg">
+            <input type="text" id="invShipperContact" value="+82-10-1234-5678 / contact@kglobal.kr" placeholder="전화번호 / 이메일" class="w-full p-2 border border-slate-200 rounded-lg">
+          </div>
+
+          <!-- Consignee -->
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <span class="font-bold text-slate-900 block"><i class="fa-solid fa-location-dot text-emerald-600 mr-1"></i>수취인 (Buyer / Consignee)</span>
+            <input type="text" id="invBuyerName" value="AMAZON FBA US WAREHOUSE (ONT8)" placeholder="수취인/바이어 영문명" class="w-full p-2 border border-slate-200 rounded-lg">
+            <input type="text" id="invBuyerAddress" value="24300 Nandina Ave, Moreno Valley, CA 92551, USA" placeholder="현지 영문 배송지 주소" class="w-full p-2 border border-slate-200 rounded-lg">
+            <input type="text" id="invBuyerContact" value="+1-888-280-4331 / seller@amazon.com" placeholder="현지 연락처" class="w-full p-2 border border-slate-200 rounded-lg">
+          </div>
+        </div>
+
+        <!-- Invoice Details -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block text-slate-600 mb-1">송장 번호 (Invoice No.)</label>
+            <input type="text" id="invNumber" value="INV-2026-001" class="w-full p-2 border border-slate-200 rounded-lg font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">송장 일자 (Date)</label>
+            <input type="date" id="invDate" class="w-full p-2 border border-slate-200 rounded-lg font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">가격조건 (Incoterms)</label>
+            <select id="invIncoterms" class="w-full p-2 border border-slate-200 rounded-lg font-bold">
+              <option value="FOB">FOB (본선인도조건)</option>
+              <option value="DDP" selected>DDP (관세대납 인도조건)</option>
+              <option value="CIF">CIF (운임보험료포함)</option>
+              <option value="EXW">EXW (공장인도조건)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">통화 (Currency)</label>
+            <select id="invCurrency" class="w-full p-2 border border-slate-200 rounded-lg font-bold">
+              <option value="USD" selected>USD ($)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="KRW">KRW (₩)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-2">품목 리스트</label>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="p-2.5">품목 영문명 (Description)</th>
+                  <th class="p-2.5">HS CODE</th>
+                  <th class="p-2.5 w-24">수량 (Qty)</th>
+                  <th class="p-2.5 w-28">단가 (Unit Price)</th>
+                  <th class="p-2.5 w-28 text-right">총 금액 (Total)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100" id="invItemsBody">
+                <tr>
+                  <td class="p-2"><input type="text" value="K-Beauty Hydrating Sunscreen 50ml" class="w-full p-1.5 border border-slate-200 rounded"></td>
+                  <td class="p-2"><input type="text" value="3304.99" class="w-full p-1.5 border border-slate-200 rounded"></td>
+                  <td class="p-2"><input type="number" id="invItemQty" value="100" oninput="updateInvoiceTotal()" class="w-full p-1.5 border border-slate-200 rounded"></td>
+                  <td class="p-2"><input type="number" step="0.1" id="invItemPrice" value="15.0" oninput="updateInvoiceTotal()" class="w-full p-1.5 border border-slate-200 rounded"></td>
+                  <td class="p-2 text-right font-black text-slate-900" id="invItemTotal">$1,500.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Printable Preview Container -->
+        <div class="p-6 bg-white border border-slate-300 rounded-xl shadow-inner font-mono text-xs leading-relaxed printable-area" id="invoicePrintPreview">
+          <div class="text-center pb-4 border-b-2 border-slate-800">
+            <h1 class="text-xl font-bold tracking-widest text-slate-900">COMMERCIAL INVOICE</h1>
+            <p class="text-[10px] text-slate-500">FOR CUSTOMS CLEARANCE PURPOSES ONLY</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 py-4 border-b border-slate-200">
+            <div>
+              <span class="font-bold block">[SHIPPER / EXPORTER]</span>
+              <span id="prevShipperName">K-GLOBAL BEAUTY CO., LTD.</span><br>
+              <span id="prevShipperAddress">123, Teheran-ro, Gangnam-gu, Seoul, Korea</span><br>
+              <span id="prevShipperContact">+82-10-1234-5678</span>
+            </div>
+            <div>
+              <span class="font-bold block">[CONSIGNEE / BUYER]</span>
+              <span id="prevBuyerName">AMAZON FBA US WAREHOUSE</span><br>
+              <span id="prevBuyerAddress">24300 Nandina Ave, Moreno Valley, CA</span><br>
+              <span id="prevBuyerContact">+1-888-280-4331</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 py-2 border-b border-slate-200 text-[11px]">
+            <div><strong>Invoice No:</strong> <span id="prevInvNo">INV-2026-001</span></div>
+            <div><strong>Date:</strong> <span id="prevDate">2026-11-23</span></div>
+            <div><strong>Terms:</strong> <span id="prevTerms">DDP</span></div>
+            <div><strong>Origin:</strong> Republic of Korea</div>
+          </div>
+
+          <div class="py-3">
+            <table class="w-full text-left text-[11px]">
+              <tr class="border-b border-slate-400 font-bold">
+                <th class="py-1">ITEM DESCRIPTION</th>
+                <th class="py-1">HS CODE</th>
+                <th class="py-1 text-center">QTY</th>
+                <th class="py-1 text-right">UNIT PRICE</th>
+                <th class="py-1 text-right">AMOUNT (USD)</th>
+              </tr>
+              <tr class="border-b border-slate-200">
+                <td class="py-1.5">K-Beauty Hydrating Sunscreen 50ml</td>
+                <td class="py-1.5">3304.99</td>
+                <td class="py-1.5 text-center" id="prevQty">100 EA</td>
+                <td class="py-1.5 text-right" id="prevPrice">$15.00</td>
+                <td class="py-1.5 text-right font-bold" id="prevAmount">$1,500.00</td>
+              </tr>
+              <tr class="font-bold">
+                <td colspan="4" class="py-2 text-right">TOTAL AMOUNT (USD):</td>
+                <td class="py-2 text-right text-sm" id="prevTotalAmount">$1,500.00</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="pt-4 border-t border-slate-400 flex justify-between items-end text-[10px]">
+            <div>
+              <span>I hereby certify that the information on this invoice is true and correct.</span>
+            </div>
+            <div class="text-right">
+              <span class="block">Authorized Signature: __________________</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <span class="text-xs text-slate-500">인쇄 버튼을 누르면 영문 양식을 바로 출력하거나 PDF로 저장할 수 있습니다.</span>
+        <div class="flex items-center space-x-2">
+          <button onclick="closeModal('invoiceGeneratorModal')" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-100">닫기</button>
+          <button onclick="window.print()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-print"></i>
+            <span>인쇄 / PDF로 저장</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: 요금제 및 구독 플랜 [Slide 10 & Flowchart]                        -->
+  <!-- ========================================================================= -->
+  <div id="pricingModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-4xl max-h-[90vh] flex flex-col">
+      <div class="p-6 border-b border-slate-200 bg-gradient-to-r from-blue-900 to-indigo-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-blue-300 uppercase tracking-widest">EXPORT EASY Membership</span>
+          <h2 class="text-xl font-black mt-1">소상공인 맞춤 수출 요금제 안내</h2>
+          <p class="text-xs text-slate-300 mt-1">사업 단계에 맞는 합리적인 플랜으로 전문 관세사 및 해외 배송 제휴 혜택을 누리세요.</p>
+        </div>
+        <button onclick="closeModal('pricingModal')" class="text-white/60 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Plans Cards (Slide 10) -->
+      <div class="p-6 overflow-y-auto flex-1">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- FREE PLAN -->
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between hover:border-slate-400 transition">
+            <div>
+              <div class="text-xs font-bold text-slate-500 uppercase">무료 체험</div>
+              <h3 class="text-lg font-black text-slate-900 mt-1">FREE</h3>
+              <div class="mt-3 pb-4 border-b border-slate-100">
+                <span class="text-2xl font-black text-slate-900">0원</span>
+                <span class="text-xs text-slate-400">/월</span>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> 월 3회 AI 수출닥터 상담</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> 기본 관세/물류비 계산기</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> 실시간 국가별 트렌드 열람</li>
+              </ul>
+            </div>
+            <button onclick="setUserPlan('FREE')" class="mt-6 w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+              현재 플랜
+            </button>
+          </div>
+
+          <!-- BASIC PLAN -->
+          <div class="bg-white border-2 border-blue-300 rounded-2xl p-5 flex flex-col justify-between hover:border-blue-500 transition shadow-sm">
+            <div>
+              <div class="text-xs font-bold text-blue-600 uppercase">인기 선택</div>
+              <h3 class="text-lg font-black text-slate-900 mt-1">BASIC</h3>
+              <div class="mt-3 pb-4 border-b border-slate-100">
+                <span class="text-2xl font-black text-slate-900">9,900원</span>
+                <span class="text-xs text-slate-400">/월</span>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> <strong>AI 질문 무제한 제공</strong></li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> 4회 이상 질문 제한 해제</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> 인보이스/PL 서식 무제한 저장</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-blue-600 mr-2 text-[10px]"></i> 품목별 마진 리포트 PDF 다운</li>
+              </ul>
+            </div>
+            <button onclick="setUserPlan('BASIC')" class="mt-6 w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition shadow-sm">
+              BASIC 신청하기
+            </button>
+          </div>
+
+          <!-- PRO PLAN -->
+          <div class="bg-gradient-to-b from-indigo-50/50 to-white border-2 border-indigo-400 rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-600 transition shadow-md relative">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">관세사 제휴</span>
+            <div>
+              <div class="text-xs font-bold text-indigo-600 uppercase">전문가 연계</div>
+              <h3 class="text-lg font-black text-slate-900 mt-1">PRO</h3>
+              <div class="mt-3 pb-4 border-b border-slate-100">
+                <span class="text-2xl font-black text-indigo-900">29,000원</span>
+                <span class="text-xs text-slate-400">/월</span>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-center"><i class="fa-solid fa-check text-indigo-600 mr-2 text-[10px]"></i> BASIC 모든 혜택 포함</li>
+                <li class="flex items-center text-indigo-900 font-bold"><i class="fa-solid fa-star text-amber-500 mr-2 text-[10px]"></i> 안전한 검증 관세사 리스트 추천</li>
+                <li class="flex items-center text-indigo-900 font-bold"><i class="fa-solid fa-star text-amber-500 mr-2 text-[10px]"></i> 관세사 수출신고 제휴 할인 서비스</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-indigo-600 mr-2 text-[10px]"></i> 통관 문제 발생 시 긴급 1:1 상담</li>
+              </ul>
+            </div>
+            <button onclick="setUserPlan('PRO')" class="mt-6 w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition shadow-sm">
+              PRO 신청하기
+            </button>
+          </div>
+
+          <!-- PREMIUM PLAN -->
+          <div class="bg-gradient-to-b from-purple-50/50 to-white border-2 border-purple-400 rounded-2xl p-5 flex flex-col justify-between hover:border-purple-600 transition shadow-md">
+            <div>
+              <div class="text-xs font-bold text-purple-600 uppercase">올인원 파트너</div>
+              <h3 class="text-lg font-black text-slate-900 mt-1">PREMIUM</h3>
+              <div class="mt-3 pb-4 border-b border-slate-100">
+                <span class="text-2xl font-black text-purple-900">49,000원</span>
+                <span class="text-xs text-slate-400">/월</span>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-center"><i class="fa-solid fa-check text-purple-600 mr-2 text-[10px]"></i> <strong>PRO 전 혜택 100% 포함</strong></li>
+                <li class="flex items-center text-purple-900 font-bold"><i class="fa-solid fa-truck-ramp-box text-purple-600 mr-2 text-[10px]"></i> 안전·신뢰 해외배송업체 매칭</li>
+                <li class="flex items-center text-purple-900 font-bold"><i class="fa-solid fa-tag text-purple-600 mr-2 text-[10px]"></i> 해외물류사 기업 단가 제휴 할인</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-purple-600 mr-2 text-[10px]"></i> 무역 전담 멘토링 매칭</li>
+              </ul>
+            </div>
+            <button onclick="setUserPlan('PREMIUM')" class="mt-6 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl transition shadow-sm">
+              PREMIUM 신청하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: 새 글 작성 모달 (사장님 커뮤니티)                                   -->
+  <!-- ========================================================================= -->
+  <div id="newPostModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+          <span>수출 실전 후기 & 노하우 작성하기</span>
+        </h3>
+        <button onclick="closeModal('newPostModal')" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="newPostForm" onsubmit="handleNewPostSubmit(event)" class="p-5 space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-600 font-bold mb-1">카테고리</label>
+            <select id="postCatInput" class="w-full p-2 border border-slate-200 rounded-lg font-semibold">
+              <option value="꿀팁/노하우">꿀팁/노하우</option>
+              <option value="수출신고후기">수출신고후기</option>
+              <option value="실패/주의사례">실패/주의사례</option>
+              <option value="물류/배송후기">물류/배송후기</option>
+              <option value="서류/인증정보">서류/인증정보</option>
+              <option value="질문/답변">질문/답변</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-600 font-bold mb-1">대상 국가</label>
+            <select id="postCountryInput" class="w-full p-2 border border-slate-200 rounded-lg font-semibold">
+              <option value="전체">전체 공통</option>
+              <option value="미국 (USA)">미국 (USA)</option>
+              <option value="일본 (Japan)">일본 (Japan)</option>
+              <option value="유럽 (EU)">유럽 (EU)</option>
+              <option value="동남아">동남아</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">글 제목</label>
+          <input type="text" id="postTitleInput" required placeholder="예: 관세청 간이수출신고로 1분 만에 면장 발급받은 후기 공유합니다" class="w-full p-2.5 border border-slate-200 rounded-lg">
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">사장님의 1줄 핵심 꿀팁 요약</label>
+          <input type="text" id="postTipInput" placeholder="예: FOB 400만원 이하는 관세청 유니패스에서 12개 항목만 넣으면 끝!" class="w-full p-2 border border-slate-200 rounded-lg bg-blue-50/50">
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">상세 내용 및 경험담</label>
+          <textarea id="postContentInput" rows="6" required placeholder="수출 준비 중 겪으신 실제 경험, 비용 절감 팁, 주의할 점 등을 자유롭게 적어주세요..." class="w-full p-2.5 border border-slate-200 rounded-lg leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="text-slate-400 text-[11px]">작성자: <span id="postAuthorBadge">길가영 사장님</span></span>
+          <div class="flex space-x-2">
+            <button type="button" onclick="closeModal('newPostModal')" class="px-4 py-2 border border-slate-300 rounded-lg font-semibold">취소</button>
+            <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold">등록하기</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 4: 사용자 프로필 & 로그인 모달 [Flowchart]                            -->
+  <!-- ========================================================================= -->
+  <div id="userModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <i class="fa-solid fa-circle-user text-blue-600"></i>
+          <span>사장님 계정 및 프로필 설정</span>
+        </h3>
+        <button onclick="closeModal('userModal')" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-lg">
+            길
+          </div>
+          <div>
+            <div class="flex items-center space-x-1.5">
+              <span class="font-extrabold text-sm text-slate-900" id="userDisplayName">길가영 사장님</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700" id="userModalPlanTag">FREE</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5" id="userDisplayBiz">글로벌통상학과 / 20230764</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">상호명 (사업자명)</label>
+          <input type="text" id="settingBizName" value="케이코스메틱 이지" class="w-full p-2 border border-slate-200 rounded-lg">
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">사장님 닉네임</label>
+          <input type="text" id="settingNickname" value="길가영 사장님" class="w-full p-2 border border-slate-200 rounded-lg">
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">주요 수출 품목</label>
+          <input type="text" id="settingItem" value="K-뷰티 기초화장품 (선크림/앰플)" class="w-full p-2 border border-slate-200 rounded-lg">
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end space-x-2">
+          <button onclick="saveUserProfile()" class="px-5 py-2 bg-blue-600 text-white rounded-lg font-bold">설정 저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 5: Gemini API Key 설정 모달                                          -->
+  <!-- ========================================================================= -->
+  <div id="geminiApiKeyModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <i class="fa-solid fa-key text-amber-500"></i>
+          <span>Gemini API Key 설정 (선택사항)</span>
+        </h3>
+        <button onclick="closeModal('geminiApiKeyModal')" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <p class="text-slate-600 leading-relaxed">
+          Google AI Studio의 Gemini API 키를 입력하시면 실시간 최신 모델을 통해 더욱 폭넓은 무역 질의응답을 받으실 수 있습니다.
+          <br><strong>(키가 없어도 내장된 훌륭한 무역 지식 엔진으로 모든 전문 상담이 가능합니다!)</strong>
+        </p>
+
+        <div>
+          <label class="block text-slate-700 font-bold mb-1">Google Gemini API Key</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="w-full p-2.5 border border-slate-200 rounded-lg font-mono">
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end space-x-2">
+          <button onclick="closeModal('geminiApiKeyModal')" class="px-4 py-2 border border-slate-300 rounded-lg font-semibold">닫기</button>
+          <button onclick="saveGeminiKey()" class="px-5 py-2 bg-blue-600 text-white rounded-lg font-bold">저장하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 6: 트렌드 아이템 AI 정밀 분석 모달                                    -->
+  <!-- ========================================================================= -->
+  <div id="trendDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-lg">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700" id="modalTrendCat">K-뷰티</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1" id="modalTrendTitle">K-Sunscreen (한국 유기자차 선크림)</h3>
+        </div>
+        <button onclick="closeModal('trendDetailModal')" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <span class="font-bold text-slate-700 block mb-1">추천 HS CODE</span>
+          <span class="text-blue-600 font-bold text-sm" id="modalTrendHs">3304.99</span>
+        </div>
+
+        <div>
+          <span class="font-bold text-slate-800 block mb-1">시장 트렌드 및 배경</span>
+          <p class="text-slate-600 leading-relaxed" id="modalTrendDesc"></p>
+        </div>
+
+        <div>
+          <span class="font-bold text-slate-800 block mb-1">타겟 소비층</span>
+          <p class="text-slate-600 leading-relaxed" id="modalTrendTarget"></p>
+        </div>
+
+        <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 leading-relaxed">
+          <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+          <span class="font-bold">소상공인 마진 & 규제 팁:</span>
+          <p class="mt-1 text-slate-700" id="modalTrendMargin"></p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
+          <button onclick="closeModal('trendDetailModal')" class="px-4 py-2 border border-slate-300 rounded-lg font-semibold">닫기</button>
+          <button onclick="jumpToCalculatorFromModal()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold">
+            이 품목으로 세금/비용 계산하기 &gt;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-8 mt-12 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center space-x-2 font-bold text-slate-800 text-sm">
+          <span>EXPORT EASY (소상공인의 AI 수출가이드 챗봇)</span>
+        </div>
+        <p class="mt-1 text-slate-400">기획 및 제작: 글로벌통상학과 20230764 길가영 | 소상공인 무역 해외진출 프로젝트</p>
+      </div>
+      <div class="flex items-center space-x-4 text-slate-400">
+        <a href="https://unipass.customs.go.kr" target="_blank" class="hover:text-slate-700">관세청 유니패스</a>
+        <span>•</span>
+        <a href="https://www.kotra.or.kr" target="_blank" class="hover:text-slate-700">KOTRA</a>
+        <span>•</span>
+        <a href="https://ems.epost.go.kr" target="_blank" class="hover:text-slate-700">우체국 EMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client & Integration -->
+  <script src="supabase-client.js"></script>
+  <!-- App JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
